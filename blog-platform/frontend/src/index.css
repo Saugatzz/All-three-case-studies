@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #faf9f6;
+  color: #1e1b16;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ── Mantine overrides (KEEP) ─────────────────────── */
+.mantine-TextInput-input,
+.mantine-PasswordInput-input,
+.mantine-Textarea-input {
+  background: #faf9f6 !important;
+  border-color: #dcd8cf !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+}
+
+.mantine-TextInput-input:focus,
+.mantine-PasswordInput-input:focus,
+.mantine-Textarea-input:focus {
+  border-color: #1e1b16 !important;
+}
+
+/* ── Components ───────────────────────────────────── */
+@layer components {
+
+  .btn-primary {
+    @apply bg-black text-white text-sm font-semibold px-5 py-2.5 rounded-lg 
+           hover:bg-gray-800 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border border-black text-black text-sm font-semibold px-4 py-2 rounded-lg 
+           hover:bg-black hover:text-white;
+  }
+
+  .btn-ghost {
+    @apply text-gray-600 text-sm font-medium px-4 py-2 rounded-lg 
+           hover:bg-gray-100;
+  }
+
+  .card {
+    @apply bg-white border border-gray-200 rounded-xl p-6 
+           shadow-sm hover:shadow-md hover:-translate-y-1;
+  }
+
+  .input {
+    @apply w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm 
+           focus:outline-none focus:ring-2 focus:ring-black;
+  }
+
+  .page-container {
+    @apply max-w-5xl mx-auto px-6 py-10;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-black;
+  }
+}
